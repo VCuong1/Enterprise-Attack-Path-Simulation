@@ -34,14 +34,14 @@ Cấu hình container thiếu an toàn đã cho phép vượt khỏi phạm vi c
 Như vậy, phạm vi ảnh hưởng của lỗ hổng ban đầu không còn giới hạn ở ứng dụng web hoặc container mà đã mở rộng đến máy chủ vật lý/ảo bên dưới.
 Sau đó cùng đi vào khai thác 
 
-### Bước 1: Vì là máy ảo server nên phải Cài đặt công cụ quản lý ổ đĩa, chạy \`\`\`apt update && apt install -y lvm2\`\`\` để cài đặt công cụ đọc định dạng phân vùng LVM của máy chủ
+- Bước 1: Vì là máy ảo server nên phải Cài đặt công cụ quản lý ổ đĩa, chạy \`\`\`apt update && apt install -y lvm2\`\`\` để cài đặt công cụ đọc định dạng phân vùng LVM của máy chủ
 
-### Bước 2: Kích hoạt và tạo liên kết thiết bị ảo: Chạy vgchange -ay để mở khóa các phân vùng LVM, sau đó dùng \`\`\`dmsetup mknodes\`\`\` để tạo các tệp thiết bị tương ứng trong thư mục /dev/mapper/.
+- Bước 2: Kích hoạt và tạo liên kết thiết bị ảo: Chạy vgchange -ay để mở khóa các phân vùng LVM, sau đó dùng \`\`\`dmsetup mknodes\`\`\` để tạo các tệp thiết bị tương ứng trong thư mục /dev/mapper/.
 
 ![Bước 2](images/b2.png)
 
-### Bước 3: Gắn kết (Mount) ổ đĩa máy chủ vào container, tạo thư mục điểm gắn bằng \`\`\`mkdir -p /mnt/host_disk\`\`\`, sau đó ánh xạ phân vùng hệ điều hành máy thật vào đó qua lệnh \`\`\`mount /dev/mapper/ubuntu--vg-ubuntu--lv /mnt/host_disk\`\`\`.
+- Bước 3: Gắn kết (Mount) ổ đĩa máy chủ vào container, tạo thư mục điểm gắn bằng \`\`\`mkdir -p /mnt/host_disk\`\`\`, sau đó ánh xạ phân vùng hệ điều hành máy thật vào đó qua lệnh \`\`\`mount /dev/mapper/ubuntu--vg-ubuntu--lv /mnt/host_disk\`\`\`.
 
-### Bước 4: Chiếm quyền Root máy chủ, thực thi chroot /mnt/host_disk /bin/bash để chuyển thư mục gốc sang ổ đĩa máy thật.
+- Bước 4: Chiếm quyền Root máy chủ, thực thi chroot /mnt/host_disk /bin/bash để chuyển thư mục gốc sang ổ đĩa máy thật.
 
 ![Bước 3,4](images/b34.png)
