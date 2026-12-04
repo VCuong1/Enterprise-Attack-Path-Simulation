@@ -23,4 +23,19 @@ OPNsense -> DMZ (192.168.20.0/24) -> Ubuntu Server with Docker
 ```
 ## Tóm tắt chuỗi khai thác
 
-Phát hiện ứng dụng và lỗi xử lý ảnh → thực thi lên root trong container → thoát khỏi container ra webserver thật → kết nối từ DMZ vào LAN → phát hiện điểm yếu danh tính và quyền trong Active Directory → truy cập máy Windows trong phạm vi lab.
+Toàn bộ quá trình kiểm thử từ DMZ đến Active Directory được tổng hợp như sau:
+
+1. Khai thác RCE trên ứng dụng web.
+2. Nâng quyền từ tài khoản ứng dụng lên root trong container.
+3. Khai thác cấu hình Docker không an toàn để đạt quyền root trên Ubuntu Server host.
+4. Thiết lập tài khoản quản trị và kiểm tra khả năng kết nối mạng nội bộ.
+5. Phát hiện các địa chỉ và dịch vụ thuộc mạng LAN.
+6. Thiết lập SOCKS Proxy để khảo sát mạng nội bộ từ máy tấn công.
+7. Kiểm tra SMB và phát hiện thông tin tài khoản bị lộ trong tài nguyên Accounting.
+8. Sử dụng tài khoản IT để phân tích quan hệ quyền trong Active Directory.
+9. Phát hiện rủi ro từ tài khoản dịch vụ có SPN và thông tin xác thực yếu.
+10. Xác minh khả năng kiểm soát tài khoản đặc quyền và quyền quản trị Domain Controller.
+
+## Tổng kết
+
+Sau khi hoàn thành bài Lab, tôi nhận thấy mô hình vẫn chưa thể tái hiện hoàn toàn môi trường doanh nghiệp thực tế. Tuy nhiên, quá trình xây dựng và kiểm thử đã giúp tôi có cái nhìn rõ hơn về cách các lỗ hổng liên kết với nhau, hình thành một chuỗi tấn công và ảnh hưởng đến toàn bộ hệ thống. Đây cũng là cơ hội để tôi hiểu hơn về tư duy thực tế trong Pentest thay vì chỉ tập trung khai thác từng lỗ hổng riêng lẻ.
