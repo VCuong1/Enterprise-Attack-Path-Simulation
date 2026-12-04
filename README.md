@@ -1,6 +1,6 @@
 # Enterprise Attack Path Simulation
 
-> **Phạm vi:** Báo cáo bài thực hành trong môi trường lab do người viết quản lý. Nội dung mô tả kết quả ở mức tổng quan, không chứa payload khai thác, lệnh truy cập, mật khẩu, hash hoặc thông tin xác thực. Chỉ thực hiện kiểm thử trên hệ thống được phép.
+> **Phạm vi:** Báo cáo mô tả quá trình xây dựng và thực hiện kiểm thử trên môi trường Lab được cô lập, do người viết chủ động thiết lập và quản lý. Hệ thống được thiết kế nhằm mô phỏng kiến trúc và các tình huống tấn công gần với môi trường thực tế, qua đó tái hiện và đánh giá một chuỗi tấn công từ điểm xâm nhập ban đầu đến các hệ thống nội bộ. Toàn bộ hoạt động kiểm thử chỉ diễn ra trong phạm vi Lab, phục vụ mục đích học tập, nghiên cứu và đánh giá an ninh mạng.
 
 ## Giới thiệu
 
