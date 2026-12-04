@@ -12,8 +12,6 @@ Mạng lan đang có địa chỉ 192.168.10.110, sau đó chúng ta có thể s
 
 ![Bằng chứng kiểm tra kết nối mạng](images/internal-network-connections.png)
 
-*Hình 4.1. Kết quả kiểm tra các kết nối mạng trên Ubuntu Server host.*
-
 ## 4.2. Thiết lập SOCKS Proxy và khảo sát mạng LAN
 
 Do máy tấn công không kết nối trực tiếp đến mạng LAN, tôi sử dụng SSH Dynamic Port Forwarding để thiết lập SOCKS Proxy thông qua Ubuntu Server.
