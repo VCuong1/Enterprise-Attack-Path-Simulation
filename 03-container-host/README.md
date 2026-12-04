@@ -1,18 +1,47 @@
-# 03 — Container và máy chủ Ubuntu
+# 03 — Container Escape và nâng quyền trên Ubuntu Server
 
-## Kết quả
+## 3.1. Thực thi mã bên trong container
 
-Lỗi ứng dụng dẫn đến thực thi mã dưới tài khoản của ứng dụng bên trong container Docker. Cấu hình quyền trong container cho thấy chương trình `find` được phép chạy qua `sudo` mà không cần xác thực, dẫn đến nâng quyền lên root **bên trong container**.
+Sau khi khai thác thành công lỗ hổng Remote Code Execution (RCE) tại ứng dụng web, tôi có khả năng thực thi lệnh dưới tài khoản đang vận hành ứng dụng bên trong container Docker.
 
-Quyền root trong container không đồng nghĩa với quyền root trên host. Trong lab, thiết bị lưu trữ của host bị phơi bày qua ranh giới container. Cấu hình này cho phép vượt ranh giới cô lập và giành quyền root trên Ubuntu Server host.
+Trong quá trình kiểm tra, tôi phát hiện chương trình `find` được cấu hình cho phép thực thi thông qua `sudo` mà không cần xác thực. Cấu hình này tạo điều kiện nâng quyền lên root trong phạm vi container.
 
-![Bằng chứng container và host](images/container-host-evidence.png)
+![Bằng chứng thực thi lệnh bên trong container](images/container-rce.png)
 
-## Bằng chứng bổ sung
+## 3.2. Kiểm tra quyền và môi trường thực thi
 
-- Ảnh xác nhận ngữ cảnh container:
-- Ảnh cấu hình quyền đã khử nhạy cảm:
-- Ảnh minh họa thiết bị host bị phơi bày (không kèm hướng dẫn khai thác):
-- Bằng chứng xác minh quyền trên host:
+Sau khi đạt được quyền root, tôi tiếp tục xác định phạm vi kiểm soát thực tế. Kết quả cho thấy quyền root hiện tại chỉ thuộc môi trường container, chưa đồng nghĩa với quyền root trên Ubuntu Server host.
 
-> Chỉ đăng ảnh/log thuộc lab; che thông tin nhạy cảm và không đưa lệnh khai thác vào repo công khai.
+![Bằng chứng kiểm tra quyền trong container](images/container-privilege-check.png)
+
+## 3.3. Phát hiện cấu hình Docker không an toàn
+
+Tiếp tục kiểm tra môi trường thực thi, tôi xác định ứng dụng đang hoạt động bên trong Docker.
+
+Từ phát hiện này, tôi chuyển sang đánh giá cấu hình bảo mật của container, tập trung vào quyền được cấp khi khởi chạy và những tài nguyên của máy chủ host được chia sẻ với container.
+
+Kết quả kiểm tra cho thấy:
+
+- Container khả năng được chạy với chế độ `--privileged`, cấp quyền truy cập thiết bị và tài nguyên hệ thống rộng hơn container thông thường.
+- Thiết bị lưu trữ của Ubuntu Server host được ánh xạ vào container thông qua cơ chế mount.
+- Sự kết hợp giữa quyền đặc biệt và tài nguyên host được chia sẻ làm suy yếu ranh giới cô lập giữa container và máy chủ.
+
+![Bằng chứng cấu hình Docker](images/docker-configuration.png)
+
+## 3.4. Thoát khỏi docker và xác minh quyền trên host
+
+Cấu hình container thiếu an toàn đã cho phép vượt khỏi phạm vi cô lập thông thường và đạt được quyền root trên Ubuntu Server host.
+Như vậy, phạm vi ảnh hưởng của lỗ hổng ban đầu không còn giới hạn ở ứng dụng web hoặc container mà đã mở rộng đến máy chủ vật lý/ảo bên dưới.
+Sau đó cùng đi vào khai thác 
+
+### Bước 1: Vì là máy ảo server nên phải Cài đặt công cụ quản lý ổ đĩa, chạy \`\`\`apt update && apt install -y lvm2\`\`\` để cài đặt công cụ đọc định dạng phân vùng LVM của máy chủ
+
+### Bước 2: Kích hoạt và tạo liên kết thiết bị ảo: Chạy vgchange -ay để mở khóa các phân vùng LVM, sau đó dùng \`\`\`dmsetup mknodes\`\`\` để tạo các tệp thiết bị tương ứng trong thư mục /dev/mapper/.
+
+![Bước 2](images/b2.png)
+
+### Bước 3: Gắn kết (Mount) ổ đĩa máy chủ vào container, tạo thư mục điểm gắn bằng \`\`\`mkdir -p /mnt/host_disk\`\`\`, sau đó ánh xạ phân vùng hệ điều hành máy thật vào đó qua lệnh \`\`\`mount /dev/mapper/ubuntu--vg-ubuntu--lv /mnt/host_disk\`\`\`.
+
+### Bước 4: Chiếm quyền Root máy chủ, thực thi chroot /mnt/host_disk /bin/bash để chuyển thư mục gốc sang ổ đĩa máy thật.
+
+![Bước 3,4](images/b34.png)
