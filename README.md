@@ -1,8 +1,8 @@
 # Enterprise Attack Path Simulation
 
-## ▶ Video demo
+## Video Demo
 
-[![Xem video demo trên YouTube](https://img.youtube.com/vi/vJHFbG8A-Ho/hqdefault.jpg)](https://www.youtube.com/watch?v=vJHFbG8A-Ho)
+📺 [Xem video mô phỏng chuỗi tấn công trên YouTube](https://www.youtube.com/watch?v=vJHFbG8A-Ho)
 
 > **Phạm vi:** Báo cáo mô tả quá trình xây dựng và thực hiện kiểm thử trên môi trường Lab được cô lập, do người viết chủ động thiết lập và quản lý. Hệ thống được thiết kế nhằm mô phỏng kiến trúc và các tình huống tấn công gần với môi trường thực tế, qua đó tái hiện và đánh giá một chuỗi tấn công từ điểm xâm nhập ban đầu đến các hệ thống nội bộ. Toàn bộ hoạt động kiểm thử chỉ diễn ra trong phạm vi Lab, phục vụ mục đích học tập, nghiên cứu và đánh giá an ninh mạng.
 
